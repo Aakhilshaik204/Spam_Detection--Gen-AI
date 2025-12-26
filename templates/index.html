@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Spam Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 720px;
+            padding: 50px 40px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #6366f1;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .feature-subtitle {
+            font-size: 11px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 140px;
+            padding: 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 15px;
+            resize: none;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            background: white;
+        }
+
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .analyze-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .analyze-btn:active {
+            transform: translateY(0);
+        }
+
+        .results-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #f1f5f9;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .section-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .result-card {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s;
+        }
+
+        .result-card:hover {
+            transform: scale(1.01);
+        }
+
+        .model-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .model-name {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .model-desc {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .badge {
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge.spam {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+
+        .badge.ham {
+            background-color: #d1fae5;
+            color: #059669;
+        }
+
+        .confidence-bar {
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            margin-top: 8px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 24px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+                <a href="{{ url_for('logout') }}"
+                    style="color: #6366f1; text-decoration: none; font-size: 14px; font-weight: 600;">Logout</a>
+            </div>
+            <h1>AI-Powered Spam Detection</h1>
+            <p class="description">Advanced machine learning technology for rapid email screening. Our system analyzes
+                key message parameters to provide instant diagnostic insights, helping identify spam with informed
+                decisions.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🤖</span>
+                <div class="feature-title">AI-Powered</div>
+                <div class="feature-subtitle">Advanced ML models</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <div class="feature-title">Instant Results</div>
+                <div class="feature-subtitle">Get predictions in seconds</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔬</span>
+                <div class="feature-title">Validated Models</div>
+                <div class="feature-subtitle">Based on proven research</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📊</span>
+                <div class="feature-title">High Accuracy</div>
+                <div class="feature-subtitle">Reliable algorithms</div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <form action="/analyze" method="POST">
+                <textarea name="message" placeholder="Paste email content or SMS here to analyze..."
+                    required>{% if prediction %}{{ original_text }}{% endif %}</textarea>
+                <button type="submit" class="analyze-btn">Analyze Message</button>
+            </form>
+        </div>
+
+        {% if prediction %}
+        <div class="results-section">
+            <div class="section-title">Analysis Report</div>
+
+            <div class="result-card">
+                <div class="model-info">
+                    <span class="model-name">Naive Bayes Engine</span>
+                    <span class="model-desc">Keyword-based heuristic detection</span>
+                </div>
+                <span class="badge {{ 'spam' if prediction == 'SPAM' else 'ham' }}">
+                    {{ prediction }}
+                </span>
+            </div>
+
+            <div class="result-card">
+                <div class="model-info">
+                    <span class="model-name">SVC Neural Engine</span>
+                    <span class="model-desc">Context-aware vector analysis</span>
+                    {% if svc_confidence %}
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width: {{ svc_confidence }}%;"></div>
+                    </div>
+                    <span style="font-size: 11px; color: #64748b; margin-top: 4px; display: block;">{{ svc_confidence
+                        }}% Confidence</span>
+                    {% endif %}
+                </div>
+                <span class="badge {{ 'spam' if svc_prediction == 'SPAM' else 'ham' }}">
+                    {{ svc_prediction }}
+                </span>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>
